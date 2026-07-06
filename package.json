@@ -1,0 +1,13 @@
+{
+  "name": "firewall-v0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local trust scorer for AI-generated patches.",
+  "type": "commonjs",
+  "bin": {
+    "firewall": "./cli.js"
+  },
+  "scripts": {
+    "test": "node test/firewall.test.js"
+  }
+}

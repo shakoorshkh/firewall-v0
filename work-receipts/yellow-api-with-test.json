@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "firewall.receipt.v1",
+  "receiptId": "fw_0c5009f756369b61",
+  "createdAt": "2026-07-04T17:10:39.653Z",
+  "source": "fixtures\\yellow-api-with-test.md",
+  "input": {
+    "sha256": "0c5009f756369b614a9987361dc6b2747d327fc11288377d0362a5bfa464edc8",
+    "bytes": 261
+  },
+  "engine": {
+    "name": "firewall-v0",
+    "version": "0.1.0",
+    "rulesetVersion": "0.1.0"
+  },
+  "result": {
+    "score": 100,
+    "verdict": "allow",
+    "risk": "yellow",
+    "changedLines": 2,
+    "touchedFiles": [
+      "src/api/createUser.js"
+    ],
+    "violations": []
+  }
+}

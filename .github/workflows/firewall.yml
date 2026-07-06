@@ -1,0 +1,74 @@
+name: Firewall
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  firewall:
+    name: Firewall Diff Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Compute Diff Bounds
+        id: bounds
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            HEAD="${{ github.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+            HEAD="${{ github.sha }}"
+            if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              BASE="$(git hash-object -t tree /dev/null)"
+            fi
+          fi
+
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD" >> "$GITHUB_OUTPUT"
+          echo "Firewall diff: $BASE..$HEAD"
+
+      - name: Run Firewall
+        shell: bash
+        run: |
+          mkdir -p .firewall
+          node cli.js check \
+            --base "${{ steps.bounds.outputs.base }}" \
+            --head "${{ steps.bounds.outputs.head }}" \
+            --audit-log .firewall/ci-receipts.jsonl
+
+      - name: Export Firewall Audit
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p .firewall
+          node cli.js audit export \
+            --audit-log .firewall/ci-receipts.jsonl \
+            --output .firewall/firewall-audit.md
+
+      - name: Upload Firewall Audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firewall-audit
+          path: |
+            .firewall/ci-receipts.jsonl
+            .firewall/firewall-audit.md
+          if-no-files-found: ignore

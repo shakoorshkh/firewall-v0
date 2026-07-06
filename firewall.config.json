@@ -1,0 +1,15 @@
+{
+  "maxChangedLines": 15,
+  "redZonePathPatterns": [
+    "(^|/)(package|package-lock|pnpm-lock|yarn\\.lock|bun\\.lockb)\\.json$",
+    "(^|/)(Cargo\\.toml|Cargo\\.lock|requirements\\.txt|pyproject\\.toml|poetry\\.lock|Gemfile|Gemfile\\.lock|go\\.mod|go\\.sum)$",
+    "(^|/)\\.github/workflows/",
+    "(^|/)(\\.env|\\.env\\..*)$",
+    "(^|/)(auth|authentication|oauth|session|sessions|login|signin|signup|payments?|billing|stripe|secrets?|migrations?)(/|\\.|-|_|$)",
+    "(^|/)(schema\\.prisma|db/migrate|database/migrate)"
+  ],
+  "yellowZonePathPatterns": [
+    "(^|/)(api|routes?|server|state|store|integration|database|db)(/|\\.|-|_|$)",
+    "(^|/)(Dockerfile|docker-compose\\.ya?ml)$"
+  ]
+}
